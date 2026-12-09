@@ -1,0 +1,154 @@
+{
+  "data_classification": "deterministic synthetic/offline fixture; not official NYC TLC observations",
+  "dataset": "yellow",
+  "year": 2025,
+  "month": 1,
+  "source_rows": 500,
+  "valid_rows": 497,
+  "rejected_rows": 3,
+  "rows_loaded": 497,
+  "warehouse_rows": 497,
+  "mart_trip_counts": {
+    "mart_daily_kpis": 497,
+    "mart_hourly_demand": 497,
+    "mart_zone_performance": 497,
+    "mart_route_performance": 497
+  },
+  "rejection_reason_counts": {
+    "dropoff must be after pickup": 1,
+    "invalid total amount": 1,
+    "invalid trip distance": 1
+  },
+  "hourly_pickup_counts": [
+    {
+      "hour": 0,
+      "trips": 22
+    },
+    {
+      "hour": 1,
+      "trips": 21
+    },
+    {
+      "hour": 2,
+      "trips": 23
+    },
+    {
+      "hour": 3,
+      "trips": 23
+    },
+    {
+      "hour": 4,
+      "trips": 24
+    },
+    {
+      "hour": 5,
+      "trips": 22
+    },
+    {
+      "hour": 6,
+      "trips": 24
+    },
+    {
+      "hour": 7,
+      "trips": 22
+    },
+    {
+      "hour": 8,
+      "trips": 24
+    },
+    {
+      "hour": 9,
+      "trips": 23
+    },
+    {
+      "hour": 10,
+      "trips": 23
+    },
+    {
+      "hour": 11,
+      "trips": 23
+    },
+    {
+      "hour": 12,
+      "trips": 19
+    },
+    {
+      "hour": 13,
+      "trips": 19
+    },
+    {
+      "hour": 14,
+      "trips": 18
+    },
+    {
+      "hour": 15,
+      "trips": 19
+    },
+    {
+      "hour": 16,
+      "trips": 18
+    },
+    {
+      "hour": 17,
+      "trips": 19
+    },
+    {
+      "hour": 18,
+      "trips": 18
+    },
+    {
+      "hour": 19,
+      "trips": 19
+    },
+    {
+      "hour": 20,
+      "trips": 18
+    },
+    {
+      "hour": 21,
+      "trips": 19
+    },
+    {
+      "hour": 22,
+      "trips": 18
+    },
+    {
+      "hour": 23,
+      "trips": 19
+    }
+  ],
+  "top_pickup_zones": [
+    {
+      "zone": "Zone 213",
+      "trips": 6
+    },
+    {
+      "zone": "Zone 229",
+      "trips": 6
+    },
+    {
+      "zone": "Zone 68",
+      "trips": 6
+    },
+    {
+      "zone": "Zone 91",
+      "trips": 6
+    },
+    {
+      "zone": "Zone 108",
+      "trips": 5
+    },
+    {
+      "zone": "Zone 131",
+      "trips": 5
+    },
+    {
+      "zone": "Zone 174",
+      "trips": 5
+    },
+    {
+      "zone": "Zone 176",
+      "trips": 5
+    }
+  ]
+}

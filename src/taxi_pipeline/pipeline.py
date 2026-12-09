@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 from pathlib import Path
 
 from taxi_pipeline.config import PipelineConfig
@@ -20,8 +21,6 @@ def process_month(root: Path, config: PipelineConfig, source_path: Path, zone_pa
 
     output_dir = root / "output"
     output_dir.mkdir(parents=True, exist_ok=True)
-    rejected.to_csv(output_dir / f"rejected_{year}_{month:02d}.csv", index=False)
-
     connection = connect(root / "data" / "warehouse" / "taxi.db")
     try:
         execute_sql_file(connection, root / "sql" / "schema.sql")
@@ -31,6 +30,8 @@ def process_month(root: Path, config: PipelineConfig, source_path: Path, zone_pa
         export_marts(connection, output_dir / "marts")
     finally:
         connection.close()
+
+    rejected.to_csv(output_dir / f"rejected_{year}_{month:02d}.csv", index=False)
 
     summary = {
         "dataset": config.dataset,
@@ -58,7 +59,22 @@ def run_demo(root: Path, config: PipelineConfig, rows: int = 500) -> dict:
 def run_live_month(root: Path, config: PipelineConfig, year: int, month: int, force: bool = False) -> dict:
     manifest = Manifest(root / "data" / "manifest.json")
     if manifest.is_complete(config.dataset, year, month) and not force:
-        return {"dataset": config.dataset, "year": year, "month": month, "status": "skipped", "reason": "already complete"}
+        # The manifest alone is not proof the warehouse still holds the month.
+        entry = manifest.get_entry(config.dataset, year, month)
+        db_path = root / "data" / "warehouse" / "taxi.db"
+        if db_path.is_file() and entry and Path(entry["source_file"]).is_file():
+            try:
+                with sqlite3.connect(db_path) as check:
+                    count = check.execute(
+                        "SELECT COUNT(*) FROM fact_trip WHERE source_year=? AND source_month=?",
+                        (year, month),
+                    ).fetchone()[0]
+                if count == entry["rows_loaded"]:
+                    return {"dataset": config.dataset, "year": year, "month": month,
+                            "status": "skipped", "reason": "already complete"}
+            except sqlite3.DatabaseError:
+                pass  # Reprocess if the saved month cannot be verified.
+
 
     raw = root / "data" / "raw" / config.dataset
     trip_path = raw / f"year={year}" / f"month={month:02d}" / f"yellow_tripdata_{year}-{month:02d}.parquet"

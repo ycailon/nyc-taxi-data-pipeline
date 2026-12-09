@@ -39,6 +39,8 @@ GROUP BY z.borough, z.zone;
 DROP VIEW IF EXISTS mart_route_performance;
 CREATE VIEW mart_route_performance AS
 SELECT
+    t.pickup_location_id AS pickup_location_id,
+    t.dropoff_location_id AS dropoff_location_id,
     p.zone AS pickup_zone,
     d.zone AS dropoff_zone,
     COUNT(*) AS trip_count,
@@ -48,4 +50,4 @@ SELECT
 FROM fact_trip t
 LEFT JOIN dim_zone p ON p.location_id = t.pickup_location_id
 LEFT JOIN dim_zone d ON d.location_id = t.dropoff_location_id
-GROUP BY p.zone, d.zone;
+GROUP BY t.pickup_location_id, t.dropoff_location_id, p.zone, d.zone;

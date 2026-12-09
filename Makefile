@@ -1,13 +1,17 @@
-.PHONY: install test lint demo
+.PHONY: install test lint demo verify-local
 
 install:
-	pip install -e ".[dev]"
+	python -m pip install -e ".[dev]"
 
 test:
-	pytest
+	python -m pytest -q
 
 lint:
-	ruff check src tests
+	python -m ruff check src tests scripts
 
 demo:
-	taxi-pipeline demo
+	python -m taxi_pipeline.cli demo
+
+verify-local: test
+	python scripts/build_portfolio_preview.py --verify
+	python -m compileall -q src tests scripts
