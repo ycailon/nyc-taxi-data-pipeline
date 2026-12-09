@@ -1,105 +1,59 @@
 # NYC Taxi Data Pipeline
 
-An incremental data pipeline for NYC TLC Yellow Taxi trip records.
+**Incremental Python data engineering · monthly Parquet ingestion · SQLite analytics · data quality · offline portfolio demonstration**
 
-I created this project to show a different part of data work from the migration engine. Here the problem is not mainly inconsistent client columns. It is handling a public dataset that is large enough to need partitions, repeatable monthly loads, schema changes, validation and an analytics layer on top of the raw files.
+This independent project demonstrates how a recurring source feed can become a reliable, repeatable reporting dataset. It includes monthly ingestion, schema normalization, rejected-row diagnostics, warehouse loading, SQL marts and an offline-only synthetic demonstration. The real-data command exists but **the published charts and metrics are entirely synthetic**—not measured TLC demand, fares or fleet performance.
 
-## What this project does
+![Reproducible batch data quality dashboard (synthetic)](docs/assets/taxi-batch-quality-synthetic.svg)
+
+**Explore:** [Project case study](docs/case-study.md) · [Hourly demand chart](docs/assets/taxi-hourly-demand-synthetic.svg) · [Pickup zone chart](docs/assets/taxi-top-zones-synthetic.svg) · [Verified data](examples/portfolio_summary.json) · [Local tests](docs/local-testing.md)
+
+## Problem and approach
+
+Public operational feeds evolve, may contain invalid or duplicate records, and may arrive as monthly partitions. A useful pipeline needs to ingest and reconcile data repeatedly without losing previously good records after an error. A business stakeholder needs understandable reporting, not just downloaded files.
 
 ```mermaid
 flowchart LR
-    A[NYC TLC monthly Parquet] --> B[Download]
-    B --> C[Raw month partition]
-    C --> D[Normalize schema]
-    D --> E[Validate rows]
-    E -->|Valid| F[(SQLite warehouse)]
-    E -->|Rejected| G[Rejected rows]
-    F --> H[SQL marts]
-    H --> I[Analytics exports]
-    B --> J[Load manifest]
+    A[NYC TLC monthly Parquet or synthetic demo CSV] --> B[Source schema normalization]
+    B --> C[Quality classification]
+    C -->|Accepted| D[(SQLite fact_trip)]
+    C -->|Rejected| E[Reasoned reject CSV]
+    D --> F[Four SQL analytics marts]
+    F --> G[CSV exports and synthetic visuals]
+    H[Monthly load manifest] <--> A
 ```
 
-The live path downloads one official TLC month at a time, normalizes it into one canonical trip schema, rejects clearly invalid records, replaces that month in the warehouse and records the successful load in a manifest.
+**Implemented capabilities:**
 
-## Why I built it this way
+- Configured Yellow Taxi monthly Parquet ingestion and a network-free 500-row demonstration.
+- Missing-column checks and backward-compatible handling of older fields such as `cbd_congestion_fee`.
+- Validation of times, distance, fares, totals and taxi-zone identifiers; invalid records retain rejection reasons.
+- SQLite month-level replacement with rollback on database insert errors; repeatable batch loads.
+- Manifest checks to avoid skipping a month when the warehouse or source file is absent/inconsistent.
+- SQL daily KPI, hourly-demand, pickup-zone and route marts; route identities retain location IDs.
+- CSV marts and an offline synthetic report/charts generated from actual SQL output.
 
-I did not want the project to be a notebook that downloads a Parquet file and immediately creates charts.
+## Quick start
 
-The parts I wanted to make visible are the parts that normally matter once a pipeline has to keep running:
-
-- monthly partitions
-- idempotent loads
-- schema evolution
-- data-quality rules
-- rejected-row reporting
-- SQL marts
-- source-to-output traceability
-
-## Current TLC schema change handled
-
-TLC added `cbd_congestion_fee` to Yellow, Green and High Volume FHV trip data from 2025 onward. The canonical schema includes the field, but older source files can still be normalized with a controlled zero default when the field does not exist.
-
-## Warehouse
-
-The portfolio version uses SQLite so the complete demo works without database-server setup.
-
-Main fact table:
-
-```text
-fact_trip
-```
-
-Analytics views:
-
-```text
-mart_daily_kpis
-mart_hourly_demand
-mart_zone_performance
-mart_route_performance
-```
-
-The SQL layer answers questions such as busiest hours, highest-volume pickup zones, route volume, average trip duration, average fare and daily congestion-fee totals.
-
-## Installation
-
-```bash
-git clone https://github.com/ycailon/nyc-taxi-data-pipeline.git
-cd nyc-taxi-data-pipeline
-python -m venv .venv
-```
-
-Windows PowerShell:
+Requires Python **3.11+**. From the repository root:
 
 ```powershell
-.venv\Scripts\Activate.ps1
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+
+python -m taxi_pipeline.cli demo --rows 500
+python -m pytest -q
+python scripts/build_portfolio_preview.py --verify
 ```
 
-Install:
+The demo invokes **no HTTP downloads**. Its expected outcomes are **500 input rows, 497 accepted, 3 rejected, 497 warehouse records**. See [local testing](docs/local-testing.md) for macOS/Linux, expected results and limitations.
 
-```bash
-pip install -e ".[dev]"
-```
-
-## Run the offline demo
-
-```bash
-taxi-pipeline demo --rows 500
-```
-
-This does not download TLC data. It generates taxi-shaped sample rows, intentionally introduces three invalid records, and runs the complete pipeline.
-
-Expected default result:
+Generated runtime files (not committed):
 
 ```text
-500 source rows
-497 valid rows
-3 rejected rows
-497 warehouse rows
-```
-
-Outputs include:
-
-```text
+data/generated/yellow_demo.csv
+data/generated/taxi_zone_lookup.csv
 data/warehouse/taxi.db
 output/rejected_2025_01.csv
 output/summary_2025_01.json
@@ -109,78 +63,39 @@ output/marts/mart_zone_performance.csv
 output/marts/mart_route_performance.csv
 ```
 
-## Load a real TLC month
+## Analytical model
 
-For example:
+The warehouse has one trip fact table, `fact_trip`, plus a taxi-zone dimension, `dim_zone`. The SQL layer creates four views:
 
-```bash
-taxi-pipeline load --year 2026 --month 5
+| View | Business question |
+|---|---|
+| `mart_daily_kpis` | How much trip volume and total fare occur by day? |
+| `mart_hourly_demand` | How does pickup demand vary by hour? |
+| `mart_zone_performance` | Which pickup zones have the highest volume? |
+| `mart_route_performance` | Which pickup/dropoff location-ID pairs have the most activity? |
+
+The [synthetic hourly demand](docs/assets/taxi-hourly-demand-synthetic.svg) and [synthetic zone activity](docs/assets/taxi-top-zones-synthetic.svg) are generated from these SQL outputs. Chart labels do not represent real geographic trends.
+
+## Running the optional live path
+
+This command is **not run by the test suite or preview generator**:
+
+```powershell
+python -m taxi_pipeline.cli load --year 2026 --month 5
 ```
 
-The pipeline downloads the official Yellow Taxi Parquet file and taxi-zone lookup, processes it, then records the completed month in:
+It downloads the public NYC TLC Yellow Taxi Parquet and zone lookup. An already processed month is normally skipped only if the manifest, saved source and SQLite warehouse row count agree. Use `--force` to intentionally replace a loaded month. Large Parquet files may require substantial RAM and disk space. Check the publisher's data release calendar, usage conditions and schema before using live data. The live workflow has **not** been independently integration-tested here.
 
-```text
-data/manifest.json
+## Verification and production boundaries
+
+```powershell
+python -m pytest -q
+python scripts/build_portfolio_preview.py --verify
+python -m compileall -q src tests scripts
 ```
 
-Running the same month again normally skips it:
+The initial local verification covers non-finite metrics, failure-safe downloads, month-replacement rollback, manifest validation/recovery and zone-ID aggregation. It does **not** prove atomicity across the SQLite warehouse, CSV exports and manifest. A database transaction protects the fact-table replacement, not every downstream artifact. See [engineering decisions](docs/engineering-decisions.md), [data quality](docs/data-quality.md), and the [case study](docs/case-study.md).
 
-```text
-status: skipped
-reason: already complete
-```
+**Scope:** Yellow Taxi only; monthly batches; pandas whole-file ingestion; SQLite instead of distributed warehousing; no streaming, real-time orchestration, geographic boundary map, Airflow, dbt or cloud integration. The synthetic data is not representative of TLC statistics.
 
-To intentionally replace it:
-
-```bash
-taxi-pipeline load --year 2026 --month 5 --force
-```
-
-## Data quality
-
-A row is rejected when the pipeline finds conditions such as:
-
-- an invalid timestamp
-- dropoff before pickup
-- an implausibly long trip
-- negative distance/fare/total
-- an implausibly high total
-- an invalid taxi-zone ID
-
-I keep the rejected rows and the reason instead of silently filtering them out.
-
-## Testing
-
-```bash
-pytest
-```
-
-The tests cover schema evolution, bad-row classification, manifest idempotency and the complete offline pipeline through the SQL marts.
-
-## Source
-
-The live source is NYC Taxi & Limousine Commission Trip Record Data. TLC publishes the files monthly in Parquet and notes that publication is typically delayed while vendor submissions are completed.
-
-## Current limitations
-
-- Yellow Taxi only in the first version
-- monthly batch ingestion, not streaming
-- SQLite instead of a distributed/cloud warehouse
-- no orchestration service such as Airflow/Dagster yet
-- no geographic map layer yet
-- deterministic data-quality thresholds rather than anomaly detection
-
-## Improvements I would add next
-
-- Yellow + Green + FHV/HVFHV support behind one dataset interface
-- Postgres/BigQuery/Snowflake target adapters
-- dbt models and tests
-- orchestration and scheduled backfills
-- partition-level checksums
-- late-arriving file detection
-- geospatial analysis with taxi-zone geometry
-- incremental dashboard refresh
-
-## Portfolio note
-
-The demo data is synthetic. Real trip data is downloaded from the public NYC TLC source only when the live command is run, and raw files are intentionally excluded from Git.
+**License:** MIT. No client data or access credentials are included.

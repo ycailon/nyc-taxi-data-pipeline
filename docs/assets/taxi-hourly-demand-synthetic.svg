@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="Hourly demand">
+<rect width="900" height="380" rx="20" fill="#101c31"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="35" y="48" font-size="24" font-weight="bold" fill="#f2f7fc">Hourly demand</text>
+<text x="35" y="76" font-size="13" fill="#9eafc6">Trips by synthetic pickup hour, 00–23</text>
+<rect x="63.0" y="115.5" width="17.0" height="203.5" rx="5" fill="#23c1aa"/>
+<text x="71.5" y="108.5" font-size="12" text-anchor="middle" fill="#ebf3ff">22</text>
+<text x="71.5" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">00</text>
+<rect x="94.9" y="124.8" width="17.0" height="194.2" rx="5" fill="#23c1aa"/>
+<text x="103.4" y="117.8" font-size="12" text-anchor="middle" fill="#ebf3ff">21</text>
+<text x="103.4" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">01</text>
+<rect x="126.8" y="106.2" width="17.0" height="212.8" rx="5" fill="#23c1aa"/>
+<text x="135.2" y="99.2" font-size="12" text-anchor="middle" fill="#ebf3ff">23</text>
+<text x="135.2" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">02</text>
+<rect x="158.6" y="106.2" width="17.0" height="212.8" rx="5" fill="#23c1aa"/>
+<text x="167.1" y="99.2" font-size="12" text-anchor="middle" fill="#ebf3ff">23</text>
+<text x="167.1" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">03</text>
+<rect x="190.5" y="97.0" width="17.0" height="222.0" rx="5" fill="#23c1aa"/>
+<text x="199.0" y="90.0" font-size="12" text-anchor="middle" fill="#ebf3ff">24</text>
+<text x="199.0" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">04</text>
+<rect x="222.4" y="115.5" width="17.0" height="203.5" rx="5" fill="#23c1aa"/>
+<text x="230.9" y="108.5" font-size="12" text-anchor="middle" fill="#ebf3ff">22</text>
+<text x="230.9" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">05</text>
+<rect x="254.2" y="97.0" width="17.0" height="222.0" rx="5" fill="#23c1aa"/>
+<text x="262.8" y="90.0" font-size="12" text-anchor="middle" fill="#ebf3ff">24</text>
+<text x="262.8" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">06</text>
+<rect x="286.1" y="115.5" width="17.0" height="203.5" rx="5" fill="#23c1aa"/>
+<text x="294.6" y="108.5" font-size="12" text-anchor="middle" fill="#ebf3ff">22</text>
+<text x="294.6" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">07</text>
+<rect x="318.0" y="97.0" width="17.0" height="222.0" rx="5" fill="#23c1aa"/>
+<text x="326.5" y="90.0" font-size="12" text-anchor="middle" fill="#ebf3ff">24</text>
+<text x="326.5" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">08</text>
+<rect x="349.9" y="106.2" width="17.0" height="212.8" rx="5" fill="#23c1aa"/>
+<text x="358.4" y="99.2" font-size="12" text-anchor="middle" fill="#ebf3ff">23</text>
+<text x="358.4" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">09</text>
+<rect x="381.8" y="106.2" width="17.0" height="212.8" rx="5" fill="#23c1aa"/>
+<text x="390.2" y="99.2" font-size="12" text-anchor="middle" fill="#ebf3ff">23</text>
+<text x="390.2" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">10</text>
+<rect x="413.6" y="106.2" width="17.0" height="212.8" rx="5" fill="#23c1aa"/>
+<text x="422.1" y="99.2" font-size="12" text-anchor="middle" fill="#ebf3ff">23</text>
+<text x="422.1" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">11</text>
+<rect x="445.5" y="143.2" width="17.0" height="175.8" rx="5" fill="#23c1aa"/>
+<text x="454.0" y="136.2" font-size="12" text-anchor="middle" fill="#ebf3ff">19</text>
+<text x="454.0" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">12</text>
+<rect x="477.4" y="143.2" width="17.0" height="175.8" rx="5" fill="#23c1aa"/>
+<text x="485.9" y="136.2" font-size="12" text-anchor="middle" fill="#ebf3ff">19</text>
+<text x="485.9" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">13</text>
+<rect x="509.2" y="152.5" width="17.0" height="166.5" rx="5" fill="#23c1aa"/>
+<text x="517.8" y="145.5" font-size="12" text-anchor="middle" fill="#ebf3ff">18</text>
+<text x="517.8" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">14</text>
+<rect x="541.1" y="143.2" width="17.0" height="175.8" rx="5" fill="#23c1aa"/>
+<text x="549.6" y="136.2" font-size="12" text-anchor="middle" fill="#ebf3ff">19</text>
+<text x="549.6" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">15</text>
+<rect x="573.0" y="152.5" width="17.0" height="166.5" rx="5" fill="#23c1aa"/>
+<text x="581.5" y="145.5" font-size="12" text-anchor="middle" fill="#ebf3ff">18</text>
+<text x="581.5" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">16</text>
+<rect x="604.9" y="143.2" width="17.0" height="175.8" rx="5" fill="#23c1aa"/>
+<text x="613.4" y="136.2" font-size="12" text-anchor="middle" fill="#ebf3ff">19</text>
+<text x="613.4" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">17</text>
+<rect x="636.8" y="152.5" width="17.0" height="166.5" rx="5" fill="#23c1aa"/>
+<text x="645.2" y="145.5" font-size="12" text-anchor="middle" fill="#ebf3ff">18</text>
+<text x="645.2" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">18</text>
+<rect x="668.6" y="143.2" width="17.0" height="175.8" rx="5" fill="#23c1aa"/>
+<text x="677.1" y="136.2" font-size="12" text-anchor="middle" fill="#ebf3ff">19</text>
+<text x="677.1" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">19</text>
+<rect x="700.5" y="152.5" width="17.0" height="166.5" rx="5" fill="#23c1aa"/>
+<text x="709.0" y="145.5" font-size="12" text-anchor="middle" fill="#ebf3ff">18</text>
+<text x="709.0" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">20</text>
+<rect x="732.4" y="143.2" width="17.0" height="175.8" rx="5" fill="#23c1aa"/>
+<text x="740.9" y="136.2" font-size="12" text-anchor="middle" fill="#ebf3ff">19</text>
+<text x="740.9" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">21</text>
+<rect x="764.2" y="152.5" width="17.0" height="166.5" rx="5" fill="#23c1aa"/>
+<text x="772.8" y="145.5" font-size="12" text-anchor="middle" fill="#ebf3ff">18</text>
+<text x="772.8" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">22</text>
+<rect x="796.1" y="143.2" width="17.0" height="175.8" rx="5" fill="#23c1aa"/>
+<text x="804.6" y="136.2" font-size="12" text-anchor="middle" fill="#ebf3ff">19</text>
+<text x="804.6" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">23</text>
+<path d="M52,319 H858" stroke="#56718d" stroke-width="1"/>
+
+<text x="35" y="362" font-size="11" fill="#9eafc6">Synthetic/offline data — NOT NYC TLC measured ridership</text>
+</g>
+</svg>

@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from taxi_pipeline.transform import CANONICAL_COLUMNS
+
 
 def connect(path: str | Path) -> sqlite3.Connection:
     destination = Path(path)
@@ -27,18 +29,35 @@ def load_zones(connection: sqlite3.Connection, zone_path: str | Path) -> int:
     return len(zones)
 
 
-def append_trips(connection: sqlite3.Connection, frame: pd.DataFrame) -> int:
+def _insert_trips(connection: sqlite3.Connection, frame: pd.DataFrame) -> int:
+    """Insert without an implicit pandas commit, so deletion + insertion can roll back."""
     if frame.empty:
         return 0
-    payload = frame.copy()
-    for column in ["pickup_datetime", "dropoff_datetime"]:
+    missing = [col for col in CANONICAL_COLUMNS if col not in frame.columns]
+    if missing:
+        raise ValueError("Trip columns missing: " + ", ".join(missing))
+    payload = frame[CANONICAL_COLUMNS].copy()
+    for column in ("pickup_datetime", "dropoff_datetime"):
         payload[column] = payload[column].astype(str)
-    payload.to_sql("fact_trip", connection, if_exists="append", index=False)
-    connection.commit()
-    return len(payload)
+    # Python-native scalar types (and None) rather than numpy scalars that SQLite
+    # may otherwise store as BLOBs.
+    payload = payload.astype(object).where(pd.notna(payload), None)
+    records = [tuple(row) for row in payload.itertuples(index=False, name=None)]
+    placeholders = ",".join("?" for _ in CANONICAL_COLUMNS)
+    columns = ",".join(CANONICAL_COLUMNS)
+    connection.executemany(
+        f"INSERT INTO fact_trip ({columns}) VALUES ({placeholders})", records
+    )
+    return len(records)
+
+
+def append_trips(connection: sqlite3.Connection, frame: pd.DataFrame) -> int:
+    with connection:
+        return _insert_trips(connection, frame)
 
 
 def replace_month(connection: sqlite3.Connection, year: int, month: int, frame: pd.DataFrame) -> int:
-    connection.execute("DELETE FROM fact_trip WHERE source_year = ? AND source_month = ?", (year, month))
-    connection.commit()
-    return append_trips(connection, frame)
+    """Replace one month atomically; insertion errors restore its old fact rows."""
+    with connection:
+        connection.execute("DELETE FROM fact_trip WHERE source_year = ? AND source_month = ?", (year, month))
+        return _insert_trips(connection, frame)

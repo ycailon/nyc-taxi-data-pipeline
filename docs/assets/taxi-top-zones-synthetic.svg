@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="Pickup zone activity">
+<rect width="900" height="380" rx="20" fill="#101c31"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="35" y="48" font-size="24" font-weight="bold" fill="#f2f7fc">Pickup zone activity</text>
+<text x="35" y="76" font-size="13" fill="#9eafc6">Eight most frequent synthetic demo zones</text>
+<rect x="63.0" y="97.0" width="46.0" height="222.0" rx="5" fill="#23c1aa"/>
+<text x="86.0" y="90.0" font-size="12" text-anchor="middle" fill="#ebf3ff">6</text>
+<text x="86.0" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">213</text>
+<rect x="158.6" y="97.0" width="46.0" height="222.0" rx="5" fill="#23c1aa"/>
+<text x="181.6" y="90.0" font-size="12" text-anchor="middle" fill="#ebf3ff">6</text>
+<text x="181.6" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">229</text>
+<rect x="254.2" y="97.0" width="46.0" height="222.0" rx="5" fill="#23c1aa"/>
+<text x="277.2" y="90.0" font-size="12" text-anchor="middle" fill="#ebf3ff">6</text>
+<text x="277.2" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">68</text>
+<rect x="349.9" y="97.0" width="46.0" height="222.0" rx="5" fill="#23c1aa"/>
+<text x="372.9" y="90.0" font-size="12" text-anchor="middle" fill="#ebf3ff">6</text>
+<text x="372.9" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">91</text>
+<rect x="445.5" y="134.0" width="46.0" height="185.0" rx="5" fill="#23c1aa"/>
+<text x="468.5" y="127.0" font-size="12" text-anchor="middle" fill="#ebf3ff">5</text>
+<text x="468.5" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">108</text>
+<rect x="541.1" y="134.0" width="46.0" height="185.0" rx="5" fill="#23c1aa"/>
+<text x="564.1" y="127.0" font-size="12" text-anchor="middle" fill="#ebf3ff">5</text>
+<text x="564.1" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">131</text>
+<rect x="636.8" y="134.0" width="46.0" height="185.0" rx="5" fill="#23c1aa"/>
+<text x="659.8" y="127.0" font-size="12" text-anchor="middle" fill="#ebf3ff">5</text>
+<text x="659.8" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">174</text>
+<rect x="732.4" y="134.0" width="46.0" height="185.0" rx="5" fill="#23c1aa"/>
+<text x="755.4" y="127.0" font-size="12" text-anchor="middle" fill="#ebf3ff">5</text>
+<text x="755.4" y="339" text-anchor="middle" font-size="11" fill="#b8cce2">176</text>
+<path d="M52,319 H858" stroke="#56718d" stroke-width="1"/>
+
+<text x="35" y="362" font-size="11" fill="#9eafc6">Synthetic/offline data — NOT NYC TLC measured ridership</text>
+</g>
+</svg>
