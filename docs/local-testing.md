@@ -1,6 +1,6 @@
 # Local-only test and preview instructions
 
-These commands require a local Python installation and no GitHub Actions account or credit card.
+These commands require a local Python installation.
 
 ## Windows PowerShell
 
